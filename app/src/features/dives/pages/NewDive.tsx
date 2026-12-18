@@ -39,17 +39,16 @@ const initialState: DiveFormState = {
   visibility: "",
   buddy: "",
   comments: "",
-}
+};
 export default function NewDive() {
   const [form, setForm] = useState<DiveFormState>(initialState);
   const handleChange =
     (field: keyof DiveFormState) =>
-      (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-        setForm((prev) => ({ ...prev, [field]: e.target.value }));
-      };
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    };
   const handleSubmit = async () => {
     try {
-
       // Convert numeric-looking strings to numbers, leave blanks as null
       const toNumber = (v: string) => (v === "" ? null : Number(v));
 
@@ -79,19 +78,43 @@ export default function NewDive() {
     <ContentBox>
       <Stack spacing={2} sx={{ p: 2 }}>
         <NewDiveContainer>
-          <TextField type="number" label="Dive Number" value={form.diveNumber} onChange={handleChange("diveNumber")} />
-          <TextField type="text" label="Location" value={form.location} onChange={handleChange("location")} />
+          <TextField
+            type="number"
+            label="Dive Number"
+            value={form.diveNumber}
+            onChange={handleChange("diveNumber")}
+          />
+          <TextField
+            type="text"
+            label="Location"
+            value={form.location}
+            onChange={handleChange("location")}
+          />
         </NewDiveContainer>
         <NewDiveContainer>
-          <TextField type="datetime-local" value={form.startTime} onChange={handleChange("startTime")} />
-          <TextField type="datetime-local" value={form.endTime} onChange={handleChange("endTime")} />
-          <TextField type="number" label="Duration" value={form.duration} onChange={handleChange("duration")} />
+          <TextField
+            type="datetime-local"
+            value={form.startTime}
+            onChange={handleChange("startTime")}
+          />
+          <TextField
+            type="datetime-local"
+            value={form.endTime}
+            onChange={handleChange("endTime")}
+          />
+          <TextField
+            type="number"
+            label="Duration"
+            value={form.duration}
+            onChange={handleChange("duration")}
+          />
         </NewDiveContainer>
         <NewDiveContainer>
           <TextField
             type="number"
             label="Gas In"
-            value={form.gasIn} onChange={handleChange("gasIn")}
+            value={form.gasIn}
+            onChange={handleChange("gasIn")}
             slotProps={{
               input: {
                 endAdornment: (
@@ -103,7 +126,8 @@ export default function NewDive() {
           <TextField
             type="number"
             label="Gas Out"
-            value={form.gasOut} onChange={handleChange("gasOut")}
+            value={form.gasOut}
+            onChange={handleChange("gasOut")}
             slotProps={{
               input: {
                 endAdornment: (
@@ -115,7 +139,8 @@ export default function NewDive() {
           <TextField
             type="number"
             label="Gas Used"
-            value={form.gasUsed} onChange={handleChange("gasUsed")}
+            value={form.gasUsed}
+            onChange={handleChange("gasUsed")}
             slotProps={{
               input: {
                 endAdornment: (
@@ -129,7 +154,8 @@ export default function NewDive() {
           <TextField
             type="number"
             label="Max Depth"
-            value={form.maxDepth} onChange={handleChange("maxDepth")}
+            value={form.maxDepth}
+            onChange={handleChange("maxDepth")}
             slotProps={{
               input: {
                 endAdornment: <InputAdornment position="end">m</InputAdornment>,
@@ -139,7 +165,8 @@ export default function NewDive() {
           <TextField
             type="number"
             label="Temperature"
-            value={form.temperature} onChange={handleChange("temperature")}
+            value={form.temperature}
+            onChange={handleChange("temperature")}
             slotProps={{
               input: {
                 endAdornment: (
@@ -151,7 +178,8 @@ export default function NewDive() {
           <TextField
             type="number"
             label="Visibility"
-            value={form.visibility} onChange={handleChange("visibility")}
+            value={form.visibility}
+            onChange={handleChange("visibility")}
             slotProps={{
               input: {
                 endAdornment: <InputAdornment position="end">m</InputAdornment>,
@@ -160,11 +188,25 @@ export default function NewDive() {
           />
         </NewDiveContainer>
         <NewDiveContainer>
-          <TextField type="text" label="Buddy" value={form.buddy} onChange={handleChange("buddy")} />
-          <TextField type="text" label="Comments" multiline maxRows={5} />
+          <TextField
+            type="text"
+            label="Buddy"
+            value={form.buddy}
+            onChange={handleChange("buddy")}
+          />
+          <TextField
+            type="text"
+            label="Comments"
+            value={form.comments}
+            onChange={handleChange("comments")}
+            multiline
+            maxRows={5}
+          />
         </NewDiveContainer>
         <NewDiveContainer>
-          <Button variant="contained" onClick={handleSubmit}>Submit</Button>
+          <Button variant="contained" onClick={handleSubmit}>
+            Submit
+          </Button>
           <Button variant="outlined">Cancel</Button>
         </NewDiveContainer>
       </Stack>
