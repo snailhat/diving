@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in the `app/` subproject.
 
+## Product vision
+
+See "Product vision" in the root [`CLAUDE.md`](../../CLAUDE.md). Summary: dive logging web app — log dives, view dive history and stats, browse diving locations, derive location insights from dive data, show weather/tide, forecast conditions from historical data, and plot dive sites/routes/POIs. Must work on desktop and mobile.
+
 ## Overview
 
 Bun + React 19 + TypeScript + MUI web app for logging scuba dives. Served by Bun with hot module replacement in dev.

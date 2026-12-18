@@ -2,6 +2,18 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Product vision
+
+A website for people to log their scuba dives and explore diving locations. It must be usable on desktop and mobile. Goals:
+
+1. **Dive logging** — users log dives (depth, duration, gas, temperature, visibility, buddy, comments) and view their **dive history**
+2. **Stats** — see stats about their dives (totals, depth, duration, gas usage, etc.)
+3. **Locations** — a browsable list of diving locations
+4. **Location insights** — use people's dive log data to provide info about dive locations (typical conditions, popular times)
+5. **Weather & tides** — show weather and tide data for locations
+6. **Condition forecasting** — forecast dive conditions from historical dive data
+7. **Maps** — plot dive sites, routes, and things to see on a map
+
 ## Repository structure
 
 This is a monorepo with three independent subprojects sharing one Firebase project (`divingshizz`):

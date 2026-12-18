@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Firebase scheduled functions (Python 3.12 + firebase-functions) that generate daily dive statistics per location.
 
+Product vision is documented in the root [`CLAUDE.md`](../../CLAUDE.md) ("Product vision").
+
 ## Commands (run in `cron/`)
 
 ```bash

@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Streamlit admin panel (Python 3.12) for managing dive locations and users, backed by Firestore via firebase-admin.
 
+Product vision is documented in the root [`CLAUDE.md`](../../CLAUDE.md) ("Product vision").
+
 ## Commands (run in `admin/`)
 
 ```bash
