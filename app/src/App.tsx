@@ -15,6 +15,48 @@ import TopNav from "./shared/components/TopNav";
 const darkTheme = createTheme({
   palette: {
     mode: "dark",
+    primary: {
+      main: "#14b8a6",
+      contrastText: "#052e2b",
+    },
+    secondary: {
+      main: "#fbbf24",
+      contrastText: "#3b2f05",
+    },
+    background: {
+      default: "#020617",
+      paper: "#0f172a",
+    },
+    divider: "rgba(148, 163, 184, 0.15)",
+    text: {
+      primary: "#f1f5f9",
+      secondary: "#94a3b8",
+    },
+  },
+  shape: {
+    borderRadius: 16,
+  },
+  typography: {
+    fontFamily:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  },
+  components: {
+    MuiAppBar: {
+      defaultProps: {
+        color: "transparent",
+        elevation: 0,
+      },
+    },
+    MuiCard: {
+      defaultProps: {
+        variant: "outlined",
+      },
+    },
+    MuiButton: {
+      defaultProps: {
+        disableElevation: true,
+      },
+    },
   },
 });
 

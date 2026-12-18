@@ -1,8 +1,17 @@
 import { db } from "@/firebase";
 import ContentBox from "@/shared/components/ContentBox";
-import { Button, Card, InputAdornment, Stack, TextField } from "@mui/material";
+import {
+  Button,
+  Card,
+  InputAdornment,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
 import { addDoc, collection, getDocs } from "firebase/firestore";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+
 function NewDiveContainer({ children }: { children: React.ReactNode }) {
   return (
     <Card sx={{ borderRadius: 3, padding: 2 }}>
@@ -10,6 +19,7 @@ function NewDiveContainer({ children }: { children: React.ReactNode }) {
     </Card>
   );
 }
+
 interface DiveFormState {
   diveNumber: string;
   location: string;
@@ -25,6 +35,7 @@ interface DiveFormState {
   buddy: string;
   comments: string;
 }
+
 const initialState: DiveFormState = {
   diveNumber: "",
   location: "",
@@ -40,13 +51,73 @@ const initialState: DiveFormState = {
   buddy: "",
   comments: "",
 };
+
+interface SectionField {
+  name: keyof DiveFormState;
+  type: string;
+  label: string;
+  unit?: string;
+  multiline?: boolean;
+  maxRows?: number;
+}
+
+const sections: { title: string; fields: SectionField[] }[] = [
+  {
+    title: "Dive basics",
+    fields: [
+      { name: "diveNumber", type: "number", label: "Dive Number" },
+      { name: "location", type: "text", label: "Location" },
+    ],
+  },
+  {
+    title: "Times",
+    fields: [
+      { name: "startTime", type: "datetime-local", label: "Start Time" },
+      { name: "endTime", type: "datetime-local", label: "End Time" },
+      { name: "duration", type: "number", label: "Duration" },
+    ],
+  },
+  {
+    title: "Gas",
+    fields: [
+      { name: "gasIn", type: "number", label: "Gas In", unit: "bar" },
+      { name: "gasOut", type: "number", label: "Gas Out", unit: "bar" },
+      { name: "gasUsed", type: "number", label: "Gas Used", unit: "bar" },
+    ],
+  },
+  {
+    title: "Conditions",
+    fields: [
+      { name: "maxDepth", type: "number", label: "Max Depth", unit: "m" },
+      { name: "temperature", type: "number", label: "Temperature", unit: "°C" },
+      { name: "visibility", type: "number", label: "Visibility", unit: "m" },
+    ],
+  },
+  {
+    title: "Buddy & comments",
+    fields: [
+      { name: "buddy", type: "text", label: "Buddy" },
+      {
+        name: "comments",
+        type: "text",
+        label: "Comments",
+        multiline: true,
+        maxRows: 5,
+      },
+    ],
+  },
+];
+
 export default function NewDive() {
+  const navigate = useNavigate();
   const [form, setForm] = useState<DiveFormState>(initialState);
+
   const handleChange =
     (field: keyof DiveFormState) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
+
   const handleSubmit = async () => {
     try {
       // Convert numeric-looking strings to numbers, leave blanks as null
@@ -77,138 +148,65 @@ export default function NewDive() {
   return (
     <ContentBox>
       <Stack spacing={2} sx={{ p: 2 }}>
-        <NewDiveContainer>
-          <TextField
-            type="number"
-            label="Dive Number"
-            value={form.diveNumber}
-            onChange={handleChange("diveNumber")}
-          />
-          <TextField
-            type="text"
-            label="Location"
-            value={form.location}
-            onChange={handleChange("location")}
-          />
-        </NewDiveContainer>
-        <NewDiveContainer>
-          <TextField
-            type="datetime-local"
-            value={form.startTime}
-            onChange={handleChange("startTime")}
-          />
-          <TextField
-            type="datetime-local"
-            value={form.endTime}
-            onChange={handleChange("endTime")}
-          />
-          <TextField
-            type="number"
-            label="Duration"
-            value={form.duration}
-            onChange={handleChange("duration")}
-          />
-        </NewDiveContainer>
-        <NewDiveContainer>
-          <TextField
-            type="number"
-            label="Gas In"
-            value={form.gasIn}
-            onChange={handleChange("gasIn")}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">bar</InputAdornment>
-                ),
-              },
-            }}
-          />
-          <TextField
-            type="number"
-            label="Gas Out"
-            value={form.gasOut}
-            onChange={handleChange("gasOut")}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">bar</InputAdornment>
-                ),
-              },
-            }}
-          />
-          <TextField
-            type="number"
-            label="Gas Used"
-            value={form.gasUsed}
-            onChange={handleChange("gasUsed")}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">bar</InputAdornment>
-                ),
-              },
-            }}
-          />
-        </NewDiveContainer>
-        <NewDiveContainer>
-          <TextField
-            type="number"
-            label="Max Depth"
-            value={form.maxDepth}
-            onChange={handleChange("maxDepth")}
-            slotProps={{
-              input: {
-                endAdornment: <InputAdornment position="end">m</InputAdornment>,
-              },
-            }}
-          />
-          <TextField
-            type="number"
-            label="Temperature"
-            value={form.temperature}
-            onChange={handleChange("temperature")}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <InputAdornment position="end">°C</InputAdornment>
-                ),
-              },
-            }}
-          />
-          <TextField
-            type="number"
-            label="Visibility"
-            value={form.visibility}
-            onChange={handleChange("visibility")}
-            slotProps={{
-              input: {
-                endAdornment: <InputAdornment position="end">m</InputAdornment>,
-              },
-            }}
-          />
-        </NewDiveContainer>
-        <NewDiveContainer>
-          <TextField
-            type="text"
-            label="Buddy"
-            value={form.buddy}
-            onChange={handleChange("buddy")}
-          />
-          <TextField
-            type="text"
-            label="Comments"
-            value={form.comments}
-            onChange={handleChange("comments")}
-            multiline
-            maxRows={5}
-          />
-        </NewDiveContainer>
-        <NewDiveContainer>
-          <Button variant="contained" onClick={handleSubmit}>
+        {sections.map((section) => (
+          <NewDiveContainer key={section.title}>
+            <Typography
+              variant="h6"
+              component="h3"
+              sx={{ mb: 1, color: "text.secondary" }}
+            >
+              {section.title}
+            </Typography>
+            {section.fields.map((field) => (
+              <TextField
+                key={field.name}
+                fullWidth
+                type={field.type}
+                label={field.label}
+                value={form[field.name]}
+                onChange={handleChange(field.name)}
+                slotProps={{
+                  input: field.unit
+                    ? {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            {field.unit}
+                          </InputAdornment>
+                        ),
+                      }
+                    : undefined,
+                }}
+                multiline={field.multiline}
+                maxRows={field.maxRows}
+              />
+            ))}
+          </NewDiveContainer>
+        ))}
+
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={1.5}
+          sx={{
+            justifyContent: { xs: "center", sm: "flex-end" },
+            px: 1,
+            my: 2,
+          }}
+        >
+          <Button
+            variant="outlined"
+            onClick={() => navigate("/dives")}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
+            Cancel
+          </Button>
+          <Button
+            variant="contained"
+            onClick={handleSubmit}
+            sx={{ width: { xs: "100%", sm: "auto" } }}
+          >
             Submit
           </Button>
-          <Button variant="outlined">Cancel</Button>
-        </NewDiveContainer>
+        </Stack>
       </Stack>
     </ContentBox>
   );

@@ -6,6 +6,7 @@ import {
   SignInAuthForm,
 } from "@firebase-oss/ui-react";
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ContentBox from "@/shared/components/ContentBox";
@@ -26,19 +27,24 @@ export default function SignIn() {
 
   return (
     <ContentBox>
-      <Box sx={{ py: 4, textAlign: "center" }}>
-        <Typography variant="h5" component="h1" gutterBottom align="center">
-          Welcome back
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          Sign in to your Diving App account to log dives and explore locations
-        </Typography>
-        <SignInAuthForm onSignIn={handleSignIn} />
-        <Box sx={{ my: 3 }}>
-          <Divider />
-        </Box>
-        <GoogleSignInButton onSignIn={handleSignIn} />
-        <FacebookSignInButton onSignIn={handleSignIn} />
+      <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
+        <Card sx={{ maxWidth: 420, width: "100%", p: 3 }}>
+          <Box sx={{ textAlign: "center" }}>
+            <Typography variant="h5" component="h1" gutterBottom>
+              Welcome back
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              Sign in to your Diving App account to log dives and explore
+              locations
+            </Typography>
+          </Box>
+          <SignInAuthForm onSignIn={handleSignIn} />
+          <Box sx={{ my: 3 }}>
+            <Divider />
+          </Box>
+          <GoogleSignInButton onSignIn={handleSignIn} />
+          <FacebookSignInButton onSignIn={handleSignIn} />
+        </Card>
       </Box>
     </ContentBox>
   );
