@@ -23,8 +23,8 @@ export function App() {
     <FirebaseUIProvider ui={ui}>
       <APIProvider apiKey="">
         <ThemeProvider theme={darkTheme}>
-          <TopNav />
           <BrowserRouter>
+            <TopNav />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/locations" element={<Locations />} />

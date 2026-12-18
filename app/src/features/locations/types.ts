@@ -5,8 +5,8 @@ export interface LocationData {
   address: string;
   geopoint: GeoPoint;
   stats: {
-    total_dives: number
-  }
+    total_dives: number;
+  };
 }
 
 export interface LocationWithId extends LocationData {

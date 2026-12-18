@@ -38,13 +38,13 @@ Entry chain: `src/index.ts` (Bun server + HMR) → `src/frontend.tsx` (React roo
 
 ### Features
 
-| Feature | Files | What it does |
-|---------|-------|--------------|
-| Auth | `features/auth/pages/SignIn.tsx` | Firebase UI sign-in (email/password, Google, Facebook) |
-| Dives list | `features/dives/pages/Dives.tsx`, `components/DivesTable.tsx`, `components/DivesMap.tsx` | Toggle between table and Google Maps view; table fetches real dives from Firestore, sorted newest-first |
-| New dive | `features/dives/pages/NewDive.tsx` | Form → `addDoc(collection(db, "dives"), …)`; numeric fields converted to numbers, blanks to null; datetimes to `Date` |
-| Locations | `features/locations/pages/Locations.tsx`, `components/LocationsTable.tsx`, `components/LocationsMap.tsx` | Fetch locations from Firestore; table or map with markers |
-| Home | `features/home/pages/Home.tsx` | Placeholder |
+| Feature    | Files                                                                                                    | What it does                                                                                                          |
+| ---------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Auth       | `features/auth/pages/SignIn.tsx`                                                                         | Firebase UI sign-in (email/password, Google, Facebook)                                                                |
+| Dives list | `features/dives/pages/Dives.tsx`, `components/DivesTable.tsx`, `components/DivesMap.tsx`                 | Toggle between table and Google Maps view; table fetches real dives from Firestore, sorted newest-first               |
+| New dive   | `features/dives/pages/NewDive.tsx`                                                                       | Form → `addDoc(collection(db, "dives"), …)`; numeric fields converted to numbers, blanks to null; datetimes to `Date` |
+| Locations  | `features/locations/pages/Locations.tsx`, `components/LocationsTable.tsx`, `components/LocationsMap.tsx` | Fetch locations from Firestore; table or map with markers                                                             |
+| Home       | `features/home/pages/Home.tsx`                                                                           | Placeholder                                                                                                           |
 
 ### Firebase (shared)
 
