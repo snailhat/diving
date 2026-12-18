@@ -44,6 +44,12 @@ locations/{id}: { name, address, geopoint (GeoPoint), stats: { total_dives } }
 dives/{id}:   { diveNumber, location, startTime, endTime, duration, gasIn, gasOut, gasUsed, maxDepth, temperature, visibility, buddy, comments }
 ```
 
+## Verification commands
+
+- `cd app && bunx tsc --noEmit` — app type-check (exit 0 = clean)
+- `cd app && bun run dev` — dev server at http://localhost:3000/ (verify HTTP 200)
+- `cd app && bun run fmt` — Prettier formatting
+
 ## Commit messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/):

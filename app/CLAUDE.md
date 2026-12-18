@@ -14,11 +14,18 @@ Bun + React 19 + TypeScript + MUI web app for logging scuba dives. Served by Bun
 
 ```bash
 bun install       # install dependencies
-bun dev           # dev server with HMR (src/index.ts)
+bun dev           # dev server with HMR (src/index.ts) — serves http://localhost:3000/
 bun build         # production build to dist/
 bun start         # production server (NODE_ENV=production bun src/index.ts)
 bun run fmt       # format with Prettier
+bunx tsc --noEmit # type-check (exit 0 = clean)
 ```
+
+### Verification checks
+
+- `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/` — dev server responds 200
+- `bunx tsc --noEmit` — type-check passes
+- `bun run fmt` — Prettier formatting clean
 
 ## Architecture
 
@@ -34,7 +41,7 @@ Entry chain: `src/index.ts` (Bun server + HMR) → `src/frontend.tsx` (React roo
 | Feature | Files | What it does |
 |---------|-------|--------------|
 | Auth | `features/auth/pages/SignIn.tsx` | Firebase UI sign-in (email/password, Google, Facebook) |
-| Dives list | `features/dives/pages/Dives.tsx`, `components/DivesTable.tsx`, `components/DivesMap.tsx` | Toggle between table and Google Maps view |
+| Dives list | `features/dives/pages/Dives.tsx`, `components/DivesTable.tsx`, `components/DivesMap.tsx` | Toggle between table and Google Maps view; table fetches real dives from Firestore, sorted newest-first |
 | New dive | `features/dives/pages/NewDive.tsx` | Form → `addDoc(collection(db, "dives"), …)`; numeric fields converted to numbers, blanks to null; datetimes to `Date` |
 | Locations | `features/locations/pages/Locations.tsx`, `components/LocationsTable.tsx`, `components/LocationsMap.tsx` | Fetch locations from Firestore; table or map with markers |
 | Home | `features/home/pages/Home.tsx` | Placeholder |
@@ -46,5 +53,4 @@ Entry chain: `src/index.ts` (Bun server + HMR) → `src/frontend.tsx` (React roo
 ## Notes
 
 - Google Maps API key in `App.tsx` is an empty string — maps need a real key to render.
-- `DivesTable.tsx` currently has placeholder dessert data (not wired to Firestore).
 - No test framework configured.
