@@ -1,14 +1,14 @@
 ---
-allowed-tools: Bash(git log:*), Bash(git diff:*), Bash(git status:*), mcp__plugin_github_github__list_issues
+allowed-tools: Bash(git log:*), Bash(git diff:*), Bash(git status:*)
 description: Summarize the last pairing session, changes since then, and suggested next steps
 ---
 
 ## Context
 
 - **Repo:** `snailhat/diving` (origin)
-- **Current branch:** !`git branch --show-current`
-- **Last 10 commits:** !`git log --oneline -10`
-- **Open GitHub issues:** !`mcp__plugin_github_github__list_issues --owner snailhat --repo diving --state OPEN`
+- **Current branch:** `git branch --show-current`
+- **Last 10 commits:** `git log --oneline -10`
+- **Open GitHub issues:** Use the `mcp__plugin_github_github__list_issues` MCP tool to fetch open issues
 
 ## Your Task
 
