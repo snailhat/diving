@@ -17,6 +17,7 @@ A website for people to log their scuba dives and explore diving locations. It m
 5. **Weather & tides** — show weather and tide data for locations
 6. **Condition forecasting** — forecast dive conditions from historical dive data
 7. **Maps** — plot dive sites, routes, and things to see on a map
+8. **Admin** — manage diving locations and users via an admin page in the main React app (replaces the separate Streamlit panel)
 
 ## Repository structure
 
@@ -24,8 +25,8 @@ This is a monorepo with three independent subprojects sharing one Firebase proje
 
 | Path | Stack | Purpose |
 |------|-------|---------|
-| `app/` | Bun + React 19 + TypeScript + MUI | User-facing dive logging web app |
-| `admin/` | Python 3.12 + Streamlit + Folium + firebase-admin | Admin panel for locations/users |
+| `app/` | Bun + React 19 + TypeScript + MUI | User-facing dive logging web app (includes admin pages) |
+| `admin/` | Python 3.12 + Streamlit + Folium + firebase-admin | Admin panel — planned migration to app/ in progress |
 | `cron/` | Python 3.12 + firebase-functions | Scheduled Cloud Functions for daily dive stats |
 
 Each subproject has its own `CLAUDE.md` with setup, commands, and architecture details:
