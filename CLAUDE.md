@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Default branch
+
+Work on the `main` branch by default. Do not create feature branches unless explicitly asked.
+
 ## Product vision
 
 A website for people to log their scuba dives and explore diving locations. It must be usable on desktop and mobile. Goals:
