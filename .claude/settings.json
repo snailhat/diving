@@ -9,7 +9,11 @@
       "Write",
       "Edit",
       "Glob",
-      "Grep"
+      "Grep",
+      "mcp__plugin_github_github__get_*",
+      "mcp__plugin_github_github__list_*",
+      "mcp__plugin_github_github__search_*",
+      "mcp__plugin_github_github__issue_read"
     ],
     "defaultMode": "acceptEdits"
   }
