@@ -18,6 +18,15 @@ A website for people to log their scuba dives and explore diving locations. It m
 6. **Condition forecasting** — forecast dive conditions from historical dive data
 7. **Maps** — plot dive sites, routes, and things to see on a map
 8. **Admin** — manage diving locations and users via an admin page in the main React app (replaces the separate Streamlit panel)
+9. **Physical logbook OCR** — upload a photo of a paper logbook and have AI parse it to autofill the dive form
+10. **Bulk dive operations** — bulk upload and edit multiple dives at once
+11. **Import / export** — import and export dives in various formats (CSV, JSON, etc.)
+12. **PWA** — installable Progressive Web App with offline support
+13. **Community stats** — summary stats across all users (global totals, popular sites, etc.)
+14. **Buddy sharing** — share dive info with buddies and see their dives
+15. **Dive planning** — plan upcoming dives with buddies (schedule, coordinate, share plans)
+16. **Light mode** — light theme option alongside the default dark theme
+17. **Ratings** — rate dives and dive sites
 
 ## Repository structure
 
